@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aegis Sol — Autonomous Solana Treasury &amp; Trade Firewall Agent</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="shield-mark">AE</div>
+      <div>
+        <h1>Aegis Sol</h1>
+        <div class="brand-sub">Autonomous Treasury Watchdog, Jupiter/CoinGecko Trade Firewall &amp; MCP Server</div>
+      </div>
+    </div>
+
+    <nav class="nav-tabs">
+      <button class="tab-btn active" data-tab="mission">Agent Mission Control</button>
+      <button class="tab-btn" data-tab="firewall">Trade Firewall</button>
+      <button class="tab-btn" data-tab="treasury">Treasury &amp; Squads Guard</button>
+      <button class="tab-btn" data-tab="sentinel">24/7 Sentinel &amp; MCP</button>
+    </nav>
+
+    <div class="input-row">
+      <span class="badge badge-green" id="sentinel-badge">Sentinel Active</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: AGENT MISSION CONTROL -->
+    <section class="panel active" id="panel-mission">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Autonomous Multi-Tool Agent</h2>
+            <p class="card-desc">Every claim is grounded in live CoinGecko API, Jupiter Quote v1, and Solana Mainnet RPC tool calls.</p>
+          </div>
+          <span class="badge badge-cyan" id="mission-snap">Ready</span>
+        </div>
+        <div class="input-row">
+          <input type="text" class="wide" id="input-mission" value="Firewall check swapping 15 SOL to JUP before execution" />
+          <button class="btn btn-primary" id="btn-run-mission">Run Agent Mission</button>
+        </div>
+        <div class="preset-row">
+          <button class="preset-pill mission-preset" data-q="Firewall check swapping 15 SOL to JUP before execution">Swap Firewall: 15 SOL → JUP</button>
+          <button class="preset-pill mission-preset" data-q="Audit treasury wallet EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T and draft rebalance plan">Audit DAO Treasury &amp; Squads Plan</button>
+          <button class="preset-pill mission-preset" data-q="Why did BONK move today? Explain with DEX trades and holder flow">Why did BONK move?</button>
+          <button class="preset-pill mission-preset" data-q="Scout new Solana pools and filter rugs or thin liquidity">Scout New Solana Pools</button>
+        </div>
+      </div>
+
+      <div class="grid-1-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Tool Execution Trace</h2>
+              <p class="card-desc">Verifiable step-by-step tool calls &amp; live endpoints queried by the agent.</p>
+            </div>
+            <span class="badge badge-purple" id="mission-latency">-</span>
+          </div>
+          <div class="trace-list" id="mission-steps"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Grounded Verdict &amp; Memo</h2>
+              <p class="card-desc">Deterministic policy outcome with cited metrics (optional LLM synthesis supported).</p>
+            </div>
+            <span class="badge badge-green" id="mission-verdict">-</span>
+          </div>
+          <div class="summary-box" id="mission-summary">Running initial agent mission...</div>
+          <h3 style="font-size:13px; color:var(--muted); margin:14px 0 8px;">Raw Grounded Observations (JSON)</h3>
+          <pre class="code-box" id="mission-json"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: TRADE FIREWALL -->
+    <section class="panel" id="panel-firewall">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Jupiter vs. CoinGecko Agent Trade Firewall</h2>
+            <p class="card-desc">Prevents AI agents from executing swaps into stale quotes, wide spreads, or thin pools.</p>
+          </div>
+        </div>
+        <div class="input-row">
+          <select id="fw-in">
+            <option value="SOL" selected>SOL</option>
+            <option value="USDC">USDC</option>
+            <option value="JUP">JUP</option>
+          </select>
+          <span>→</span>
+          <select id="fw-out">
+            <option value="JUP" selected>JUP</option>
+            <option value="BONK">BONK</option>
+            <option value="RAY">RAY</option>
+            <option value="PYTH">PYTH</option>
+            <option value="USDC">USDC</option>
+            <option value="SOL">SOL</option>
+          </select>
+          <input type="number" id="fw-amount" value="25" min="0.01" step="1" style="width:120px;" />
+          <label class="mono" style="color:var(--muted);">Max Spread (bps):</label>
+          <input type="number" id="fw-bps" value="150" min="10" step="10" style="width:100px;" />
+          <button class="btn btn-primary" id="btn-run-firewall">Verify Swap Safety</button>
+          <button class="btn btn-purple" id="btn-blink-firewall">Build Solana Blink Attestation</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="shield-banner">
+            <div>
+              <div style="font-size:12px; color:var(--muted); text-transform:uppercase;">Firewall Decision</div>
+              <div class="shield-decision" id="fw-decision">-</div>
+            </div>
+            <span class="badge badge-cyan" id="fw-route">-</span>
+          </div>
+          <div class="summary-box" id="fw-reasons" style="margin-bottom:14px;">Click "Verify Swap Safety" to run a live check.</div>
+          <table>
+            <tbody id="fw-metrics"></tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Solana Action / Blink SPL Memo Output</h2>
+              <p class="card-desc">Live <code>/api/actions/firewall</code> unsigned base64 SPL Memo transaction for onchain audit.</p>
+            </div>
+          </div>
+          <pre class="code-box" id="fw-blink-box">Click "Build Solana Blink Attestation" to serialize an onchain SPL Memo proof for this firewall decision.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: TREASURY & SQUADS GUARD -->
+    <section class="panel" id="panel-treasury">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">DAO &amp; Squads Multisig Treasury Policy Watchdog</h2>
+            <p class="card-desc">Evaluates live Mainnet SPL + Token-2022 holdings against concentration, stablecoin runway, and liquidity policies.</p>
+          </div>
+        </div>
+        <div class="input-row">
+          <input type="text" class="wide" id="tr-wallet" value="EXJHiMkj6NRFDfhWBMKccHNwdSpCT7tdvQeRf87yHm6T" />
+          <label class="mono" style="color:var(--muted);">Max Token %:</label>
+          <input type="number" id="tr-max-tok" value="40" style="width:80px;" />
+          <label class="mono" style="color:var(--muted);">Min Stable %:</label>
+          <input type="number" id="tr-min-stb" value="20" style="width:80px;" />
+          <button class="btn btn-primary" id="btn-run-treasury">Audit Treasury</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Policy Violations &amp; Holdings</h2>
+              <p class="card-desc" id="tr-totals">-</p>
+            </div>
+            <span class="badge badge-amber" id="tr-status">-</span>
+          </div>
+          <div class="trace-list" id="tr-violations" style="margin-bottom:14px;"></div>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th>Token</th><th>Balance</th><th>Value USD</th><th>Weight</th><th>Pool Liq</th></tr></thead>
+              <tbody id="tr-holdings"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Auto-Drafted Squads Rebalance Proposal</h2>
+              <p class="card-desc">Rebalance swaps pre-verified against Jupiter Quote v1 &amp; CoinGecko Oracle.</p>
+            </div>
+            <button class="btn" id="btn-copy-squads">Copy Proposal JSON</button>
+          </div>
+          <pre class="code-box" id="tr-squads-json"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: 24/7 SENTINEL & MCP -->
+    <section class="panel" id="panel-sentinel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">24/7 Autonomous Market Sentinel Log</h2>
+              <p class="card-desc" id="sentinel-meta">Background daemon scanning Solana trending pools, new pools, and gainers.</p>
+            </div>
+            <button class="btn btn-primary" id="btn-sentinel-scan">Run Sweep Now</button>
+          </div>
+          <div class="trace-list" id="sentinel-alerts"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Native MCP Server (`mcp_server.py`)</h2>
+              <p class="card-desc">Plug Aegis Sol directly into Claude Code, Cursor, or any MCP-compatible AI agent.</p>
+            </div>
+            <span class="badge badge-purple">JSON-RPC 2.0 stdio</span>
+          </div>
+          <p style="font-size:13px; color:var(--muted);">Exposes 6 grounded tools: <code>solana_trade_firewall</code>, <code>audit_treasury_policy</code>, <code>investigate_token_move</code>, <code>scout_new_solana_pools</code>, <code>sentinel_market_scan</code>, and <code>build_solana_attestation_memo</code>.</p>
+          <pre class="code-box">{
+  "mcpServers": {
+    "aegis-sol": {
+      "command": "python",
+      "args": ["mcp_server.py"],
+      "env": {
+        "COINGECKO_API_KEY": "your_key_here",
+        "COINGECKO_API_TIER": "pro"
+      }
+    }
+  }
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer-attr">
+      <span>Market &amp; onchain data powered by <a href="https://www.coingecko.com/en/api" target="_blank" rel="noopener">CoinGecko API</a> • Execution quotes via Jupiter v1 • Onchain state via Solana Mainnet RPC</span>
+      <span>Built for Superteam × CoinGecko Long Tail Hackathon (AI Agents Track)</span>
+    </footer>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
